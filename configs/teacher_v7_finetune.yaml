@@ -1,0 +1,19 @@
+# Fine-tune yolov7 on a custom dataset to use as teacher (no KD).
+#   make baseline CFG=configs/teacher_v7_finetune.yaml ARGS="data=path/to/data.yaml"
+# Then point teacher.weight at runs/train/teacher_v7_finetune/weights/best.pt
+_base_: base.yaml
+name: teacher_v7_finetune
+
+data: data/coco128/data.yaml
+hyp: yolov7/data/hyp.scratch.custom.yaml
+
+student:
+  cfg: yolov7/cfg/training/yolov7.yaml
+  weight: weights/yolov7_training.pt
+
+train:
+  epochs: 100
+  batch_size: 16
+
+kd:
+  enable: false

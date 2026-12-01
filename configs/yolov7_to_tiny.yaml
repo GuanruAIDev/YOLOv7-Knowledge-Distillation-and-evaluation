@@ -1,0 +1,18 @@
+# yolov7 -> yolov7-tiny, logit KD (default)
+# coco128 / 300ep / from scratch: 0.211 mAP50-95 vs 0.117 baseline
+#
+# For custom data, teacher.weight must be a yolov7 trained on the same classes
+# (see teacher_v7_finetune.yaml).
+_base_: base.yaml
+name: v7_to_tiny_logit
+
+data: data/coco128/data.yaml
+
+teacher:
+  weight: true
+
+kd:
+  losses:
+    - type: logit
+      weight: 1.0
+      args: {obj: 1.0, cls: 1.0, box: 0.5, temperature: 1.0}
