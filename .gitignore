@@ -1,6 +1,6 @@
-runs/
-data/
-weights/
+/runs/
+/data/
+/weights/
 *.ckpt
 *.onnx
 *_fused.pt
